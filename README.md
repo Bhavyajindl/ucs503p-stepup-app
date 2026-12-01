@@ -1,45 +1,19 @@
-# UCS503P Project Template
+# StepUp
 
-This is a project template for UCS503P Project (2026-27
-ODD). 
+StepUp is an Android fitness app for the Thapar campus. It verifies step counts using motion from the phone and syncs accepted steps for leaderboards, buddy matching, and challenges.
 
-There are 3 reports in LaTeX format, namely *a*)
-Project Proposal, *b*) Project Report Prototype Stage,
-and *c*) Project Report Final -- each in their
-respective folders.
+## Where the code lives
 
-Journals are stacked under the folder `journals`, one
-folder for each team member.  A sample entry has been
-made for example.
+| Path | What it contains |
+| --- | --- |
+| `lib/features/` | Flutter screens and view models for the dashboard, login, buddies, challenges, and leaderboards |
+| `lib/data/` | Firebase repositories, step syncing, and the Flutter platform-channel bridge |
+| `lib/core/` and `lib/domain/` | Navigation, shared UI, and Dart models |
+| `android/app/src/main/kotlin/` | Android sensor listeners, tracking service, and platform-channel implementation |
+| `android/stepup_core/` | Kotlin step verification, local ledger, replay utilities, and verification tests |
+| `functions/src/` | TypeScript Firebase functions for step sync, rankings, profiles, buddies, and challenges |
+| `firebase*.json`, `firestore.rules`, and `storage.rules` | Emulator configuration, Firestore indexes, and access rules |
+| `test/` and `integration_test/` | Flutter unit, widget, and integration tests |
+| `scripts/` | Local demo setup, sample-data seeding, and APK build helpers |
 
-The source code is contained within the folder `code`.
-
-The documentation is under folder `docs`.
-
-All other aspects of code organisation are left to the
-discretion of the user(s).
-
-
-## Docs
-
-As of now, the `docs` is just an organised collection
-of markdown (`md`) files.  But the build procedure is
-using [`mkdocs`](https://google.com/search?q=mkdocs)
-backend.  As a result, any commit into the `master`
-branch of github repository would result in CI/CD based
-build and deployment of the documentation including the
-journals.
-
-For a local DEV-version of the docs for viewing and
-testing, install the local env and issue the following
-command:
-
-``` shell
-make docs
-```
-
-### Local `env` for `docs`
-
-``` shell
-
-```
+See [Firebase setup](FIREBASE_SETUP.md) for configuration, [database schema](DATABASE_SCHEMA.md) for Firestore collections, and [step engine](GENUINE_STEP_ENGINE.md) for the verification pipeline.
